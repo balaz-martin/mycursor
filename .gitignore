@@ -1,0 +1,7 @@
+__pycache__/
+*.obj
+*.old
+*.nvda-addon
+# Starší verze enginu, nahrazené souborem spatial_engine.cpp
+/spatialengine/
+/MyCursor_Spatial_Engine_optimized.cpp

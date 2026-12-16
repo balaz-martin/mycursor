@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCursor pro NVDA - Dokumentace a Changelog</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --border-color: #30363d;
+            --card-bg: #161b22;
+            --code-bg: #21262d;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1, h2, h3 {
+            color: #f0f6fc;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+        }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+        h3 { font-size: 1.2rem; border-bottom: none; margin-top: 1.5rem; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: var(--code-bg);
+            color: #f0f6fc;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 85%;
+        }
+        .highlight-box {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8b949e;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MyCursor pro NVDA</h1>
+    
+    <p><strong>MyCursor</strong> je pokročilý doplněk pro odečítač obrazovky <strong>NVDA</strong>, který přináší plnohodnotnou emulaci <strong>JAWS kurzoru</strong> (2D prostorovou navigaci) s nativní C++ akcelerací a vestavěným optickým rozpoznáváním textu (OCR).</p>
+
+    <div class="highlight-box">
+        <ul>
+            <li><strong>Autor:</strong> Martin Baláž</li>
+            <li><strong>GitHub repozitář:</strong> <a href="https://github.com/balaz-martin/mycursor" target="_blank">balaz-martin/mycursor</a></li>
+            <li><strong>Licence:</strong> GNU General Public License v3.0 (GPLv3)</li>
+            <li><strong>Kompatibilita:</strong> NVDA 2019.3 až 2026.x+ (podpora x86 a x64)</li>
+        </ul>
+    </div>
+
+    <h2>Novinky ve verzi 2.8.0</h2>
+    <ul>
+        <li><strong>OCR jako hlavní režim:</strong> MyCursor po zapnutí rovnou čte okno pomocí Windows OCR. <code>Ctrl + F5</code> přepíná mezi režimem OCR a režimem bez OCR, <code>F5</code> obnoví mapu v aktuálním režimu.</li>
+        <li><strong>Maximalizace okna:</strong> Okno se před skenem maximalizuje, pokud to umožňuje, a po vypnutí MyCursoru se vrátí do původní velikosti.</li>
+        <li><strong>Průhledná okna:</strong> Snímá se obsah samotného okna, takže do textu neprosvítají okna za ním. Nabídky a rozbalovací seznamy stejné aplikace se do snímku doplní.</li>
+        <li><strong>Přesnější OCR:</strong> Obraz se před rozpoznáním zvětšuje a myš míří na skutečnou polohu slova.</li>
+        <li><strong>Ikony v OCR:</strong> Pojmenovaná tlačítka bez viditelného textu se do OCR mapy doplní z rozhraní přístupnosti.</li>
+        <li><strong>Přehlednější režim bez OCR:</strong> Vynechávají se obalové, opakované a nepojmenované prvky. Dlouhé texty a řádky se dělí na kratší části.</li>
+        <li><strong>Opravy:</strong> Přepnutí okna zahodí starou mapu, v okně hledání fungují Enter, šipky i Escape, opraveno automatické sledování změn a zápis do uvolněné paměti při pomalém skenu.</li>
+    </ul>
+
+    <h2>Novinky ve verzi 2.7.0</h2>
+    <ul>
+        <li><strong>Viewport Clipping (Ořez na viditelnou oblast):</strong> C++ jádro nyní v reálném čase filtruje prvky a zpracovává pouze ty, které se nacházejí ve viditelné oblasti okna nebo monitoru. Tím zcela eliminuje pády a timeouty na obřích a složitých webových stránkách s tisíci prvky.</li>
+        <li><strong>Mód <code>AutomationElementMode_None</code>:</strong> Maximalizuje rychlost meziprocesové komunikace s rozhraním Windows UIAutomation.</li>
+        <li><strong>Bezpečnostní limit prvků:</strong> Přidán pevný strop (<code>MAX_SPATIAL_ITEMS</code> na 1500 prvků), který zabraňuje přetečení paměti a zamrznutí doplňku na náročných webech.</li>
+    </ul>
+
+    <h2>Proč vznikl MyCursor? (Koncept)</h2>
+    <p>Standardní navigace v NVDA používá <strong>prohlížecí kurzor (Review Cursor)</strong>, který se pohybuje po stromové struktuře prvků (UIA / MSAA / IA2). Moderní webové stránky, tabulky nebo specifické aplikace však často vracejí prvky v chaotickém pořadí podle toho, jak je vývojáři naprogramovali, nikoliv podle toho, jak reálně vypadají na monitoru.</p>
+    <p><strong>MyCursor</strong> tento problém řeší jinak:</p>
+    <ol>
+        <li><strong>Plochý 2D model (Zploštění obrazovky):</strong> Obrazovka nebo aktivní okno se naskenuje, prvky se seskupí podle svislé souřadnice <code>Y</code> (do vizuálních řádků) a seřadí se zleva doprava podle souřadnice <code>X</code>.</li>
+        <li><strong>Přímá vazba na systémovou myš:</strong> Každý krok kurzoru fyzicky přesune ukazatel myši na přesné souřadnice daného znaku nebo prvku, což umožňuje přirozené klikání, kontextová menu, rolování a přetahování (<code>Drag & Drop</code>).</li>
+    </ol>
+
+    <h2>Architektura (Jak to funguje uvnitř)</h2>
+    <p>Projekt je rozdělen do výkonnostních vrstev, aby NVDA nezamrzalo ani v těch nejkomplexnějších aplikacích:</p>
+    <ol>
+        <li><strong>Nativní C++ jádro (<code>spatial_engine_x64.dll</code> / <code>x86.dll</code>):</strong>
+            <ul>
+                <li>Využívá rozhraní <strong>Microsoft UIAutomation</strong> a dávkové kešování (<code>IUIAutomationCacheRequest</code>) k získání názvů, hodnot a souřadnic v jediném meziprocesovém volání.</li>
+                <li>Obsahuje asynchronní sledovací vlákno s <strong>WinEventHook</strong> a chytrým debouncingem (80 ms) pro automatickou aktualizaci 2D mřížky.</li>
+                <li>Běží v samostatném MTA vlákně, čímž zcela eliminuje riziko zablokování hlavní smyčky NVDA.</li>
+            </ul>
+        </li>
+        <li><strong>Nativní podpora Windows OCR:</strong>
+            <ul>
+                <li>Pro čistě grafická okna nebo hry využívá vestavěné jádro NVDA (<code>contentRecog.uwpOcr</code> + <code>screenBitmap</code>).</li>
+                <li>Provede bleskový OCR sken, převede pixely na reálné souřadnice a umožní plnohodnotnou 2D navigaci.</li>
+            </ul>
+        </li>
+        <li><strong>Python globální plugin (<code>__init__.py</code>):</strong>
+            <ul>
+                <li>Spravuje dynamické přemapování gest (<code>bindGesture</code>) mezi 2D mřížkou a systémovým PC kurzorem.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Kompletní přehled klávesových zkratek</h2>
+
+    <h3>Správa režimů</h3>
+    <table>
+        <tr><th>Zkratka</th><th>Akce</th></tr>
+        <tr><td><code>NumPad Minus</code></td><td>Přepíná mezi <strong>MyCursor</strong> a <strong>PC kurzorem</strong></td></tr>
+        <tr><td><code>Shift + NumPad Minus</code></td><td>Aktivuje <strong>Neviditelný MyCursor</strong> (2D čtení bez pohybu myši)</td></tr>
+        <tr><td><code>NVDA + NumPad Minus</code></td><td>Přesune (routuje) MyCursor na aktuální PC kurzor (fokus)</td></tr>
+        <tr><td><code>NVDA + NumPad Plus</code></td><td>Přesune PC kurzor (fokus) na aktuální pozici MyCursors</td></tr>
+        <tr><td><code>Escape</code></td><td>Okamžitý návrat na PC kurzor</td></tr>
+    </table>
+
+    <h3>Pohyb ve 2D mřížce</h3>
+    <table>
+        <tr><th>Zkratka</th><th>Akce</th></tr>
+        <tr><td><code>Šipka nahoru / dolů</code></td><td>Následující / předchozí vizuální řádek</td></tr>
+        <tr><td><code>Šipka vlevo / vpravo</code></td><td>Pohyb po jednotlivých znacích</td></tr>
+        <tr><td><code>Ctrl + Šipka vlevo / vpravo</code></td><td>Pohyb po slovech na řádku</td></tr>
+        <tr><td><code>Tab / Shift + Tab</code></td><td>Následující / předchozí interaktivní prvek na řádku</td></tr>
+        <tr><td><code>Home / End</code></td><td>Začátek / konec aktuálního vizuálního řádku</td></tr>
+        <tr><td><code>Ctrl + Home / End</code></td><td>Skok na začátek / konec celého okna</td></tr>
+    </table>
+
+    <h3>Klikání a práce s myší</h3>
+    <table>
+        <tr><th>Zkratka</th><th>Akce</th></tr>
+        <tr><td><code>NumPad Lomítko (/)</code> nebo <code>Enter</code></td><td>Levé tlačítko myši (dvojstisk = dvojklik)</td></tr>
+        <tr><td><code>Shift + Enter</code></td><td>Vynucený dvojklik</td></tr>
+        <tr><td><code>Mezerník</code></td><td>Pokus o provedení nativní akce prvku (<code>doAction</code>), jinak kliknutí myší</td></tr>
+        <tr><td><code>NumPad Hvězdička (*)</code> nebo <code>Applications</code></td><td>Pravé tlačítko myši (kontextové menu)</td></tr>
+        <tr><td><code>Ctrl + NumPad Hvězdička</code></td><td>Kliknutí prostředním tlačítkem (kolečkem) myši</td></tr>
+        <tr><td><code>Ctrl + NumPad Lomítko</code></td><td><strong>Zámek pro Drag & Drop</strong> (stiskne a drží levé tlačítko, tažení šipkami, uvolnění dalším stiskem)</td></tr>
+        <tr><td><code>PageUp / PageDown</code></td><td>Rolování kolečkem myši nahoru / dolů pod kurzorem</td></tr>
+        <tr><td><code>Alt + Šipky</code></td><td>Mikro-pohyb myši o 1 pixel (s klávesou <code>Shift</code> o 10 pixelů)</td></tr>
+    </table>
+
+    <h3>Vyhledávání a OCR</h3>
+    <table>
+        <tr><th>Zkratka</th><th>Akce</th></tr>
+        <tr><td><code>Ctrl + F</code></td><td>Vyhledávání textu v aktuální 2D mapě</td></tr>
+        <tr><td><code>F3 / Shift + F3</code></td><td>Najít další / najít předchozí výskyt</td></tr>
+        <tr><td><code>Shift + Šipky</code></td><td>Výběr (označování) textu z 2D mapy</td></tr>
+        <tr><td><code>F8</code></td><td>Blokový výběr (1. stisk = kotva, 2. stisk = zkopíruje blok do schránky)</td></tr>
+        <tr><td><code>Ctrl + C</code></td><td>Zkopírovat vybraný text (nebo text aktuálního prvku)</td></tr>
+        <tr><td><code>F9</code></td><td>Ohlášení pozice (řádek, prvek, souřadnice, aktivní engine)</td></tr>
+        <tr><td><code>Ctrl + F5</code></td><td>Přepnutí režimu OCR / bez OCR</td></tr>
+        <tr><td><code>Ctrl + Shift + F5</code></td><td>Spuštění skenu obrazovky pomocí Windows OCR</td></tr>
+        <tr><td><code>F5</code></td><td>Manuální obnovení (refresh) 2D mapy</td></tr>
+    </table>
+
+    <h2>Historie verzí (Changelog)</h2>
+    <ul>
+        <li><strong>[2.8.0] - 2026-12-16:</strong> OCR jako hlavní režim, maximalizace okna, snímání průhledných oken, přehlednější režim bez OCR.</li>
+        <li><strong>[2.7.0] - 2026-10-28:</strong> Přidány hlavní optimalizace pro velké weby (Viewport Clipping, <code>AutomationElementMode_None</code> a bezpečnostní limit prvků v C++ jádru).</li>
+        <li><strong>[2.6.3] - 2026-10-23:</strong> Odstraněna duplicita jména autora v manifestu, opraveny skripty pro verzi PowerShell 5.1.</li>
+        <li><strong>[2.6.1 / 2.6.2] - 2026-10-23:</strong> Automatická obnova OCR po interakci, ochrana OCR mapy, čistší hlasový výstup.</li>
+        <li><strong>[2.6.0] - 2026-10-23:</strong> Nativní integrace Windows OCR, čtení hodnot <code>UIA_ValueValuePropertyId</code> v C++, diagnostika přes <code>F9</code>.</li>
+        <li><strong>[2.5.x] - 2026-10-23:</strong> Přejmenování projektu na <strong>MyCursor</strong>, přechod na licenci GPLv3.</li>
+        <li><strong>[2.0.0] - Architektura s C++ akcelerací:</strong> Nativní C++ Spatial Engine (<code>spatial_engine_x64.dll</code> / <code>x86.dll</code>) s monitorováním přes <code>WinEventHook</code>.</li>
+        <li><strong>[1.0.0] - První verze:</strong> Základní 2D mřížka, pohyb po řádcích/slovech/znacích, synchronizace myši, Drag & Drop.</li>
+    </ul>
+
+    <div class="footer">
+        <p>Copyright &copy; 2026 Martin Baláž. Distribuováno pod licencí GNU General Public License v3.0 (GPLv3).</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCursor for NVDA - Documentation & Changelog</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --text-color: #c9d1d9;
+            --accent-color: #58a6ff;
+            --border-color: #30363d;
+            --card-bg: #161b22;
+            --code-bg: #21262d;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        h1, h2, h3 {
+            color: #f0f6fc;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.3em;
+        }
+        h1 { font-size: 2.2rem; }
+        h2 { font-size: 1.5rem; margin-top: 2.5rem; }
+        h3 { font-size: 1.2rem; border-bottom: none; margin-top: 1.5rem; }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul { padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background-color: var(--card-bg);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 10px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background-color: var(--code-bg);
+            color: #f0f6fc;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+            background-color: var(--code-bg);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-size: 85%;
+        }
+        .highlight-box {
+            background-color: var(--card-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #8b949e;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>MyCursor for NVDA</h1>
+    
+    <p><strong>MyCursor</strong> is an advanced screen reader addon for <strong>NVDA</strong> that provides full emulation of the <strong>JAWS cursor</strong> (2D spatial navigation) with native C++ acceleration and built-in Optical Character Recognition (OCR).</p>
+
+    <div class="highlight-box">
+        <ul>
+            <li><strong>Author:</strong> Martin Baláž</li>
+            <li><strong>GitHub Repository:</strong> <a href="https://github.com/balaz-martin/mycursor" target="_blank">balaz-martin/mycursor</a></li>
+            <li><strong>License:</strong> GNU General Public License v3.0 (GPLv3)</li>
+            <li><strong>Compatibility:</strong> NVDA 2019.3 to 2026.x+ (x86 and x64 support)</li>
+        </ul>
+    </div>
+
+    <h2>What's New in Version 2.8.0</h2>
+    <ul>
+        <li><strong>OCR as the main mode:</strong> MyCursor now reads the window with Windows OCR as soon as it is turned on. <code>Ctrl + F5</code> switches between OCR and non-OCR mode, <code>F5</code> refreshes the map in the current mode.</li>
+        <li><strong>Window maximizing:</strong> The window is maximized before scanning when it allows it, and returns to its original size when MyCursor is turned off.</li>
+        <li><strong>Transparent windows:</strong> The content of the window itself is captured, so windows behind it no longer show through into the text. Menus and drop-downs of the same application are added to the image.</li>
+        <li><strong>More accurate OCR:</strong> The image is enlarged before recognition and the mouse targets the real position of each word.</li>
+        <li><strong>Icons in OCR:</strong> Named buttons without visible text are added to the OCR map from the accessibility interface.</li>
+        <li><strong>Clearer non-OCR mode:</strong> Wrapper, repeated and unnamed elements are left out. Long texts and rows are split into shorter parts.</li>
+        <li><strong>Fixes:</strong> Switching windows discards the old map, Enter, arrows and Escape work in the search dialog, automatic change tracking and a write to freed memory during slow scans were fixed.</li>
+    </ul>
+
+    <h2>What's New in Version 2.7.0</h2>
+    <ul>
+        <li><strong>Viewport Clipping:</strong> The C++ engine now filters elements in real-time, processing only those located within the visible area of the window or monitor. This completely eliminates crashes and timeouts on giant, complex web pages with thousands of elements.</li>
+        <li><strong><code>AutomationElementMode_None</code> Mode:</strong> Maximizes the speed of out-of-process communication with Windows UIAutomation.</li>
+        <li><strong>Element Safety Limit:</strong> Added a hard cap on the maximum number of elements (<code>MAX_SPATIAL_ITEMS</code> set to 1500) to prevent memory overflow and freezes on heavy websites.</li>
+    </ul>
+
+    <h2>Why was MyCursor created? (Concept)</h2>
+    <p>Standard NVDA navigation uses the <strong>Review Cursor</strong>, which moves through the tree structure of elements (UIA / MSAA / IA2). However, modern web pages, tables, or specific applications often return elements in a chaotic order based on how developers coded them rather than how they actually appear on the monitor.</p>
+    <p><strong>MyCursor</strong> solves this problem differently:</p>
+    <ol>
+        <li><strong>Flat 2D Model (Screen Flattening):</strong> The screen or active window is scanned, elements are grouped by the vertical coordinate <code>Y</code> (into visual lines) and sorted from left to right by the <code>X</code> coordinate.</li>
+        <li><strong>Direct System Mouse Binding:</strong> Each step of the cursor physically moves the mouse pointer to the exact coordinates of a given character or element, enabling natural clicking, context menus, scrolling, and dragging (<code>Drag & Drop</code>).</li>
+    </ol>
+
+    <h2>Architecture (How it works internally)</h2>
+    <p>The project is divided into performance layers to prevent NVDA from freezing even in complex applications:</p>
+    <ol>
+        <li><strong>Native C++ Core (<code>spatial_engine_x64.dll</code> / <code>x86.dll</code>):</strong>
+            <ul>
+                <li>Uses the <strong>Microsoft UIAutomation</strong> interface and batch caching (<code>IUIAutomationCacheRequest</code>) to retrieve <code>Name</code>, <code>Value</code>, and coordinates in a single inter-process call.</li>
+                <li>Features an asynchronous monitoring thread with a <strong>WinEventHook</strong> and smart <em>Debouncing</em> (80 ms) for automatic 2D grid updates.</li>
+                <li>Runs in a separate MTA thread, completely eliminating the risk of blocking the main NVDA thread.</li>
+            </ul>
+        </li>
+        <li><strong>Native Windows OCR Support:</strong>
+            <ul>
+                <li>For purely graphical windows or games, it uses NVDA's built-in core (<code>contentRecog.uwpOcr</code> + <code>screenBitmap</code>).</li>
+                <li>Performs lightning-fast OCR scans, converts pixels to real coordinates, and enables full 2D navigation.</li>
+            </ul>
+        </li>
+        <li><strong>Python Global Plugin (<code>__init__.py</code>):</strong>
+            <ul>
+                <li>Manages dynamic gesture overrides (<code>bindGesture</code>) between the 2D grid and the system PC cursor.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Complete Shortcut Overview</h2>
+
+    <h3>Mode Management</h3>
+    <table>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code>NumPad Minus</code></td><td>Toggles between <strong>MyCursor</strong> and <strong>PC Cursor</strong></td></tr>
+        <tr><td><code>Shift + NumPad Minus</code></td><td>Activates <strong>Invisible MyCursor</strong> (2D reading without mouse movement)</td></tr>
+        <tr><td><code>NVDA + NumPad Minus</code></td><td>Routes MyCursor to the current PC cursor (focus)</td></tr>
+        <tr><td><code>NVDA + NumPad Plus</code></td><td>Routes the PC cursor (focus) to the current MyCursor position</td></tr>
+        <tr><td><code>Escape</code></td><td>Immediate return to the PC cursor</td></tr>
+    </table>
+
+    <h3>2D Grid Movement</h3>
+    <table>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code>Up / Down Arrow</code></td><td>Next / previous visual line</td></tr>
+        <tr><td><code>Left / Right Arrow</code></td><td>Move by individual characters</td></tr>
+        <tr><td><code>Ctrl + Left / Right Arrow</code></td><td>Move by words on the line</td></tr>
+        <tr><td><code>Tab / Shift + Tab</code></td><td>Next / previous interactive element on the line</td></tr>
+        <tr><td><code>Home / End</code></td><td>Beginning / end of the current visual line</td></tr>
+        <tr><td><code>Ctrl + Home / End</code></td><td>Jump to the beginning / end of the entire window</td></tr>
+    </table>
+
+    <h3>Clicking and Mouse</h3>
+    <table>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code>NumPad Divide (/)</code> or <code>Enter</code></td><td>Left click (double press = double click)</td></tr>
+        <tr><td><code>Shift + Enter</code></td><td>Forced double click</td></tr>
+        <tr><td><code>Space</code></td><td>Attempts to perform the element's native accessibility action (<code>doAction</code>), otherwise clicks</td></tr>
+        <tr><td><code>NumPad Multiply (*)</code> or <code>Applications</code></td><td>Right click (context menu)</td></tr>
+        <tr><td><code>Ctrl + NumPad Multiply</code></td><td>Middle mouse wheel click</td></tr>
+        <tr><td><code>Ctrl + NumPad Divide</code></td><td><strong>Drag & Drop lock</strong> (presses and holds left button, drag with arrows, release with another press)</td></tr>
+        <tr><td><code>PageUp / PageDown</code></td><td>Scroll mouse wheel up / down under the cursor</td></tr>
+        <tr><td><code>Alt + Arrows</code></td><td>Micro-move mouse by 1 pixel (with <code>Shift</code> by 10 pixels)</td></tr>
+    </table>
+
+    <h3>Search and OCR</h3>
+    <table>
+        <tr><th>Shortcut</th><th>Action</th></tr>
+        <tr><td><code>Ctrl + F</code></td><td>Search for text in the current 2D map</td></tr>
+        <tr><td><code>F3 / Shift + F3</code></td><td>Find next / find previous occurrence</td></tr>
+        <tr><td><code>Shift + Arrows</code></td><td>Select text from the 2D map</td></tr>
+        <tr><td><code>F8</code></td><td>Block selection (1st press = anchor, 2nd press = copies block to clipboard)</td></tr>
+        <tr><td><code>Ctrl + C</code></td><td>Copy selected text (or current element text)</td></tr>
+        <tr><td><code>F9</code></td><td>Announce position (line, element, coordinates, active engine)</td></tr>
+        <tr><td><code>Ctrl + F5</code></td><td>Switch between OCR and non-OCR mode</td></tr>
+        <tr><td><code>Ctrl + Shift + F5</code></td><td>Run Windows OCR screen scan</td></tr>
+        <tr><td><code>F5</code></td><td>Manual refresh of the 2D map</td></tr>
+    </table>
+
+    <h2>Version History (Changelog)</h2>
+    <ul>
+        <li><strong>[2.8.0] - 2026-12-16:</strong> OCR as the main mode, window maximizing, transparent window capture, clearer non-OCR mode.</li>
+        <li><strong>[2.7.0] - 2026-10-28:</strong> Added major optimizations for large websites (Viewport Clipping, <code>AutomationElementMode_None</code>, and element safety limits in the C++ core).</li>
+        <li><strong>[2.6.3] - 2026-10-23:</strong> Removed duplicate author name in <code>manifest.ini</code> and fixed character set conversion in build scripts (PowerShell 5.1).</li>
+        <li><strong>[2.6.1 / 2.6.2] - 2026-10-23:</strong> Automatic OCR refresh after interaction, OCR map protection, cleaner speech output.</li>
+        <li><strong>[2.6.0] - 2026-10-23:</strong> Native Windows OCR integration, reading <code>UIA_ValueValuePropertyId</code> values in C++, engine diagnostics via <code>F9</code>.</li>
+        <li><strong>[2.5.x] - 2026-10-23:</strong> Project renamed to <strong>MyCursor</strong>, transitioned to GPLv3.</li>
+        <li><strong>[2.0.0] - C++ Accelerated Architecture:</strong> Native C++ Spatial Engine (<code>spatial_engine_x64.dll</code> / <code>x86.dll</code>) with real-time <code>WinEventHook</code> monitoring.</li>
+        <li><strong>[1.0.0] - Initial Release:</strong> Basic 2D spatial grid, movement by lines/words/chars, system mouse synchronization, Drag & Drop.</li>
+    </ul>
+
+    <div class="footer">
+        <p>Copyright &copy; 2026 Martin Baláž. Distributed under the GNU General Public License v3.0 (GPLv3).</p>
+    </div>
+
+</body>
+</html>
